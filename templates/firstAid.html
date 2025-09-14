@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Aid Flashcards</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f4f8;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background-color: #0077b6;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 { margin: 0; font-size: 2em; }
+    h2 { margin-top: 40px; text-align: center; }
+    p { margin: 5px 0 20px 0; text-align: center; }
+
+    .container {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 20px;
+    }
+
+    .flashcards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .card {
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        width: 250px;
+        min-height: 150px;
+        padding: 15px;
+        cursor: pointer;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: white;
+    }
+
+    .card:hover { 
+        transform: scale(1.05); 
+        box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .card-title { font-weight: bold; font-size: 1.2em; margin-bottom: 10px; }
+    .card-content { display: none; font-size: 0.95em; }
+
+    .card.active .card-content { display: block; }
+
+    /* Color coding */
+    .human { background-color: #219ebc; }
+    .animal { background-color: #52b788; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>First Aid Guide 🩺</h1>
+    <p>Quick tips for Humans & Pets</p>
+</header>
+
+<div class="container">
+    <h2 style="color:#0077b6;">Human First Aid</h2>
+    <div class="flashcards">
+        <div class="card human" onclick="toggleCard(this)">
+            <div class="card-title">🔥 Burns</div>
+            <div class="card-content">
+                Cool under running water 10–20 mins.<br>
+                Cover with sterile cloth.<br>
+                Avoid ointments immediately.
+            </div>
+        </div>
+
+        <div class="card human" onclick="toggleCard(this)">
+            <div class="card-title">💉 Bleeding</div>
+            <div class="card-content">
+                Apply pressure with clean cloth.<br>
+                Elevate the injured area.<br>
+                Seek medical help if severe.
+            </div>
+        </div>
+
+        <div class="card human" onclick="toggleCard(this)">
+            <div class="card-title">🫁 Choking</div>
+            <div class="card-content">
+                Heimlich maneuver.<br>
+                Call emergency services if persists.
+            </div>
+        </div>
+
+        <div class="card human" onclick="toggleCard(this)">
+            <div class="card-title">☀️ Heatstroke</div>
+            <div class="card-content">
+                Move to cool place.<br>
+                Small sips of water.<br>
+                Contact doctor immediately.
+            </div>
+        </div>
+
+        <div class="card human" onclick="toggleCard(this)">
+            <div class="card-title">🤕 Fractures</div>
+            <div class="card-content">
+                Immobilize limb with splint.<br>
+                Apply ice pack to reduce swelling.<br>
+                Get X-ray & medical care.
+            </div>
+        </div>
+
+        <div class="card human" onclick="toggleCard(this)">
+            <div class="card-title">🤒 Fever</div>
+            <div class="card-content">
+                Take temperature regularly.<br>
+                Drink fluids and rest.<br>
+                Consult doctor if high fever persists.
+            </div>
+        </div>
+
+        <div class="card human" onclick="toggleCard(this)">
+            <div class="card-title">🤧 Allergic Reaction</div>
+            <div class="card-content">
+                Identify trigger.<br>
+                Take antihistamine if mild.<br>
+                Seek emergency help if breathing difficulty occurs.
+            </div>
+        </div>
+
+        <div class="card human" onclick="toggleCard(this)">
+            <div class="card-title">🩹 Wound Care</div>
+            <div class="card-content">
+                Clean with mild antiseptic.<br>
+                Cover with sterile bandage.<br>
+                Watch for infection; see doctor if needed.
+            </div>
+        </div>
+
+        <div class="card human" onclick="toggleCard(this)">
+            <div class="card-title">⚡ Electric Shock</div>
+            <div class="card-content">
+                Do NOT touch if current active.<br>
+                Disconnect power source.<br>
+                Start CPR if unresponsive.<br>
+                Call emergency services.
+            </div>
+        </div>
+    </div>
+
+    <h2 style="color:#2a7f62;">Animal First Aid</h2>
+    <div class="flashcards">
+        <div class="card animal" onclick="toggleCard(this)">
+            <div class="card-title">🫁 Choking</div>
+            <div class="card-content">
+                Clear airway.<br>
+                Rush to vet if persists.
+            </div>
+        </div>
+
+        <div class="card animal" onclick="toggleCard(this)">
+            <div class="card-title">☀️ Heatstroke</div>
+            <div class="card-content">
+                Move pet to cool area.<br>
+                Small sips of water.<br>
+                Contact vet immediately.
+            </div>
+        </div>
+
+        <div class="card animal" onclick="toggleCard(this)">
+            <div class="card-title">🐍 Snake Bite</div>
+            <div class="card-content">
+                Keep pet calm and immobile.<br>
+                Do not cut or suck venom.<br>
+                Seek emergency care urgently.
+            </div>
+        </div>
+
+        <div class="card animal" onclick="toggleCard(this)">
+            <div class="card-title">🐾 Poisoning</div>
+            <div class="card-content">
+                Remove access to toxin.<br>
+                Do NOT induce vomiting without vet advice.<br>
+                Contact vet immediately.
+            </div>
+        </div>
+
+        <div class="card animal" onclick="toggleCard(this)">
+            <div class="card-title">🤢 Vomiting</div>
+            <div class="card-content">
+                Keep hydrated with small sips.<br>
+                Avoid solid food until improved.<br>
+                Seek vet care if persistent.
+            </div>
+        </div>
+
+        <div class="card animal" onclick="toggleCard(this)">
+            <div class="card-title">🦴 Bone Injury</div>
+            <div class="card-content">
+                Immobilize injured limb.<br>
+                Apply cold pack.<br>
+                Rush to vet for X-ray & care.
+            </div>
+        </div>
+
+        <div class="card animal" onclick="toggleCard(this)">
+            <div class="card-title">🐕 Tick & Flea Bite</div>
+            <div class="card-content">
+                Remove ticks carefully with tweezers.<br>
+                Clean area with antiseptic.<br>
+                Watch for infection and contact vet.
+            </div>
+        </div>
+
+        <div class="card animal" onclick="toggleCard(this)">
+            <div class="card-title">🐾 Eye Injury</div>
+            <div class="card-content">
+                Avoid rubbing eyes.<br>
+                Rinse with clean saline if debris present.<br>
+                Contact vet immediately.
+            </div>
+        </div>
+
+        <div class="card animal" onclick="toggleCard(this)">
+            <div class="card-title">🐶 Seizures</div>
+            <div class="card-content">
+                Keep pet safe from objects.<br>
+                Do NOT restrain forcefully.<br>
+                Note duration & consult vet immediately.
+            </div>
+        </div>
+
+        <div class="card animal" onclick="toggleCard(this)">
+            <div class="card-title">🤢 Diarrhea</div>
+            <div class="card-content">
+                Keep pet hydrated.<br>
+                Avoid solid food temporarily.<br>
+                Contact vet if persistent or severe.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleCard(card) { card.classList.toggle("active"); }
+</script>
+
+</body>
+</html>
+{% endblock %}

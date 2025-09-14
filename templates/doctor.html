@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container mt-5">
+    <!-- Heading -->
+    <h2 class="text-center mb-4">Our Doctors</h2>
+    <p class="text-center text-muted mb-4">
+        Meet our team of highly skilled and experienced doctors. Search by name or filter by specialization.
+    </p>
+
+    <!-- Search & Filter Bar -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-4">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search doctor by name...">
+        </div>
+        <div class="col-md-3">
+            <select id="specializationFilter" class="form-select">
+                <option value="">All Specializations</option>
+                <option value="Cardiologist">Cardiologist</option>
+                <option value="Neurologist">Neurologist</option>
+                <option value="Emergency Specialist">Emergency Specialist</option>
+                <option value="Orthopedic Surgeon">Orthopedic Surgeon</option>
+                <option value="Pediatrician">Pediatrician</option>
+                <option value="General Physician">General Physician</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Doctors Cards -->
+    <div class="row" id="doctorList">
+        <!-- Doctor 1 -->
+        <div class="col-md-4 doctor-card" data-name="anjali sharma" data-specialization="Cardiologist">
+            <div class="card shadow-sm mb-4">
+                <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Doctor 1">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Dr. Anjali Sharma</h5>
+                    <p class="card-text">Cardiologist</p>
+                    <a href="#" class="btn btn-primary btn-sm">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor 2 -->
+        <div class="col-md-4 doctor-card" data-name="rajeeve mehta" data-specialization="Neurologist">
+            <div class="card shadow-sm mb-4">
+                <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Doctor 2">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Dr. Rajeev Mehta</h5>
+                    <p class="card-text">Neurologist</p>
+                    <a href="#" class="btn btn-primary btn-sm">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor 3 -->
+        <div class="col-md-4 doctor-card" data-name="priya nair" data-specialization="Emergency Specialist">
+            <div class="card shadow-sm mb-4">
+                <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Doctor 3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Dr. Priya Nair</h5>
+                    <p class="card-text">Emergency Specialist</p>
+                    <a href="#" class="btn btn-primary btn-sm">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor 4 -->
+        <div class="col-md-4 doctor-card" data-name="sameer khan" data-specialization="Orthopedic Surgeon">
+            <div class="card shadow-sm mb-4">
+                <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Doctor 4">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Dr. Sameer Khan</h5>
+                    <p class="card-text">Orthopedic Surgeon</p>
+                    <a href="#" class="btn btn-primary btn-sm">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor 5 -->
+        <div class="col-md-4 doctor-card" data-name="neha verma" data-specialization="Pediatrician">
+            <div class="card shadow-sm mb-4">
+                <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Doctor 5">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Dr. Neha Verma</h5>
+                    <p class="card-text">Pediatrician</p>
+                    <a href="#" class="btn btn-primary btn-sm">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor 6 -->
+        <div class="col-md-4 doctor-card" data-name="arjun malhotra" data-specialization="General Physician">
+            <div class="card shadow-sm mb-4">
+                <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Doctor 6">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Dr. Arjun Malhotra</h5>
+                    <p class="card-text">General Physician</p>
+                    <a href="#" class="btn btn-primary btn-sm">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search + Filter Script -->
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const specializationFilter = document.getElementById("specializationFilter");
+    const doctorCards = document.querySelectorAll(".doctor-card");
+
+    function filterDoctors() {
+        const searchValue = searchInput.value.toLowerCase();
+        const specializationValue = specializationFilter.value;
+
+        doctorCards.forEach(card => {
+            const name = card.dataset.name;
+            const specialization = card.dataset.specialization;
+
+            const matchesSearch = name.includes(searchValue);
+            const matchesSpecialization = specializationValue === "" || specialization === specializationValue;
+
+            if (matchesSearch && matchesSpecialization) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    }
+
+    searchInput.addEventListener("keyup", filterDoctors);
+    specializationFilter.addEventListener("change", filterDoctors);
+</script>
+<!-- Extra Info -->
+    <div class="text-center mt-4">
+        <p class="text-muted">We are available 24/7 for emergency cases. Your health is our top priority.</p>
+        <a href="/contact/" class="btn btn-danger">Get Emergency Help</a>
+    </div>
+</div>
+
+{% endblock %}

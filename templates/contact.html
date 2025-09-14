@@ -1,0 +1,45 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <h2 class="text-center mb-4">Contact Us</h2>
+        <p class="text-center">Send feedback or request help. Emergency numbers below.</p>
+
+        <!-- Contact Form -->
+        <form method="POST" action="{% url 'contact_submit' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="name" class="form-label">Your Name</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" id="message" rows="5" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Send Message</button>
+        </form>
+        <br>
+        <br>
+        <br>
+
+        <!-- Emergency Numbers -->
+        <div class="emergency-section">
+        <h2>Emergency Contacts</h2>
+        <ul>
+            <li>🚑 Ambulance: <a href="tel:102">102</a></li>
+            <li>🔥 Fire Brigade: <a href="tel:101">101</a></li>
+            <li>🐶 Animal Rescue: <a href="tel:1098">1098</a></li>
+            <li>🏥 Human Emergency Helpline: <a href="tel:108">108</a></li>
+            <li>💉 Poison Control: <a href="tel:1066">1066</a></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
